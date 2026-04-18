@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Mapa Shopping Barra</title>
+  <style>
+    body {
+      background-color: #111;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      margin: 0;
+    }
+    #map {
+      height: 500px;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.4);
+    }
+  </style>
+</head>
+<body>
+  <h1>Localização do Shopping Barra - Salvador</h1>
+  <div id="map"></div>
+
+  <script>
+    function initMap() {
+      // Coordenadas do Shopping Barra
+      const shoppingBarra = { lat: -13.0103, lng: -38.5326 };
+
+      // Cria o mapa
+      const map = new google.maps.Map(document.getElementById("map"), {
+        zoom: 15,
+        center: shoppingBarra,
+        styles: [
+          { elementType: "geometry", stylers: [{ color: "#212121" }] },
+          { elementType: "labels.text.stroke", stylers: [{ color: "#212121" }] },
+          { elementType: "labels.text.fill", stylers: [{ color: "#757575" }] },
+          { featureType: "poi", stylers: [{ visibility: "off" }] },
+          { featureType: "road", elementType: "geometry", stylers: [{ color: "#383838" }] },
+          { featureType: "water", elementType: "geometry", stylers: [{ color: "#000000" }] }
+        ]
+      });
+
+      // Adiciona marcador
+      new google.maps.Marker({
+        position: shoppingBarra,
+        map,
+        title: "Shopping Barra - Salvador"
+      });
+    }
+  </script>
+
+  <!-- Carrega a API do Google Maps -->
+  <script async
+    src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap">
+  </script>
+</body>
+</html>
